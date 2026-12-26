@@ -31,8 +31,6 @@ func main() {
 
 	log.Println("connected to db")
 
-	defer pool.Close()
-
 	w := worker.NewWorker(pool, 5)
 	log.Println("created worker")
 	w.RegisterFunction("print", printMessageTask)
